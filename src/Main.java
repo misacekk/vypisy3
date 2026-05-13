@@ -86,3 +86,38 @@ public class Main {
         }
     }
 }
+
+//Příklad 3
+//Správce kontaktů – čtení a zápis XML
+//Zadání
+//Dostanete výchozí soubor kontakty.xml s dvěma kontakty. Program bude umět zobrazit existující
+//kontakty a přidat nový kontakt zadaný z klávesnice. Výsledek uložte zpět do souboru.
+//
+//Úkoly
+//1. Třída Kontakt: Vytvořte třídu Kontakt s atributy: String jmeno, String telefon, String email.
+//Implementujte konstruktor, gettery a metodu toString().
+//2. Načtení a výpis: Načtěte soubor kontakty.xml a vypište všechny kontakty ve formátu:
+//Jan Novak | +420601234567 | jan.novak@email.cz
+//3. Přidání kontaktu: Z klávesnice načtěte nový kontakt (jméno, telefon, email) a přidejte ho
+//do XML dokumentu v paměti.
+//4. Validace telefonu: Telefonní číslo musí obsahovat pouze číslice a znak +. Pokud validace
+//selže, vyhoďte vlastní výjimku InvalidPhoneException a požádejte uživatele o opakované
+//zadání.
+//5. Uložení: Uložte aktualizovaný XML dokument zpět do souboru kontakty.xml (přepište
+//původní soubor). Použijte Transformer z javax.xml.transform.
+//
+//Nápověda – zápis XML pomocí Transformeru
+//TransformerFactory tf = TransformerFactory.newInstance();
+//Transformer transformer = tf.newTransformer();
+//transformer.setOutputProperty(OutputKeys.INDENT, &quot;yes&quot;);
+//transformer.setOutputProperty(OutputKeys.ENCODING, &quot;UTF-8&quot;);
+//DOMSource source = new DOMSource(doc);
+//StreamResult result = new StreamResult(new File(&quot;kontakty.xml&quot;));
+//transformer.transform(source, result);
+//
+//Nápověda – přidání nového elementu do DOM
+//Element kontakt = doc.createElement(&quot;kontakt&quot;);
+//Element jmeno = doc.createElement(&quot;jmeno&quot;);
+//jmeno.setTextContent(&quot;Nové Jméno&quot;);
+//kontakt.appendChild(jmeno);
+//doc.getDocumentElement().appendChild(kontakt);
